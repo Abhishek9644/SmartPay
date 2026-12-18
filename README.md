@@ -15,9 +15,8 @@ npm test         # financial engine tests
 2. Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 
 ## Deploy to GitHub Pages
-1. Push to `main`. In the repo, go to Settings > Pages and set Source to **GitHub Actions**.
-2. Optional: add the two Supabase values as repository secrets of the same names.
-3. The workflow in `.github/workflows/deploy.yml` runs tests, builds and deploys.
+1. The site is published from the `gh-pages` branch (Settings > Pages > Deploy from a branch). To rebuild: `npm run build`, then push the contents of `dist/` to `gh-pages`.
+2. Optional CI: copy `docs/deploy.yml.example` to `.github/workflows/deploy.yml` (needs a token with workflow scope, or add it in the GitHub web UI) and set Pages Source to GitHub Actions.
 
 ## How decisions work
 Bank balance is never treated as spendable. Unpaid essentials, unpaid bills and the remaining savings target are reserved once each; safe-to-spend is the lower of available cash and the flexible budget (income - rent - living - utilities - savings target). Suggested cuts only come from discretionary category budgets, never essentials.
