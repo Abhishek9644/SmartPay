@@ -1,0 +1,23 @@
+# SmartSpend: Personal Finance & Decision Assistant
+
+React + TypeScript + Tailwind + Recharts, with optional Supabase (Auth + Postgres).
+Every financial number comes from a deterministic engine (`src/lib/engine.ts`) covered by 25 automated tests.
+
+## Run locally
+```bash
+npm install
+npm run dev      # demo mode: data saved in your browser, sample data preloaded
+npm test         # financial engine tests
+```
+
+## Enable accounts and cloud storage (Supabase)
+1. Create a Supabase project and run `supabase/schema.sql` in the SQL editor (row level security: users only see their own row).
+2. Copy `.env.example` to `.env` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+
+## Deploy to GitHub Pages
+1. Push to `main`. In the repo, go to Settings > Pages and set Source to **GitHub Actions**.
+2. Optional: add the two Supabase values as repository secrets of the same names.
+3. The workflow in `.github/workflows/deploy.yml` runs tests, builds and deploys.
+
+## How decisions work
+Bank balance is never treated as spendable. Unpaid essentials, unpaid bills and the remaining savings target are reserved once each; safe-to-spend is the lower of available cash and the flexible budget (income - rent - living - utilities - savings target). Suggested cuts only come from discretionary category budgets, never essentials.
