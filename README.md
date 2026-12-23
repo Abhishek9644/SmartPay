@@ -20,3 +20,9 @@ npm test         # financial engine tests
 
 ## How decisions work
 Bank balance is never treated as spendable. Unpaid essentials, unpaid bills and the remaining savings target are reserved once each; safe-to-spend is the lower of available cash and the flexible budget (income - rent - living - utilities - savings target). Suggested cuts only come from discretionary category budgets, never essentials.
+
+## Install on a phone
+- **PWA:** open the live site in Chrome/Safari and choose Install / Add to Home Screen.
+- **Android app:** `npm run cap:sync` then `npm run android:open` (Android Studio), or use `docs/android-build.yml.example` to get an APK from GitHub Actions. For the Play Store build a signed AAB (Build > Generate Signed Bundle).
+- **iPhone app:** on a Mac run `npm i -D @capacitor/ios@6.1.2 && npx cap add ios && npx cap open ios`.
+- Store text and a privacy policy template are in `store/LISTING.md`.

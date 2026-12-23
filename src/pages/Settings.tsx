@@ -14,6 +14,7 @@ export default function Settings({ st, set, replace, dark, setDark, signOut }: {
       <Card title="Preferences">
         <label className="flex items-center gap-2 text-sm py-1"><input type="checkbox" checked={dark} onChange={e => setDark(e.target.checked)} />Dark theme</label>
         <label className="flex items-center gap-2 text-sm py-1"><input type="checkbox" checked={p.notify} onChange={e => up({ notify: e.target.checked })} />Show spending alerts on the dashboard</label></Card>
+      <p className="text-xs text-[#6B8277]">SmartSpend gives budgeting guidance from the numbers you enter. It is not financial, investment or tax advice.</p>
       <Card title="Data"><div className="flex gap-2 flex-wrap">
         <button className={ghost} onClick={() => confirm('Replace your data with sample data?') && replace(sample())}>Load sample data</button>
         <button className={ghost} onClick={() => confirm('Delete all expenses, bills and goals?') && set(x => ({ ...x, expenses: [], bills: [], goals: [], plans: [] }))}>Clear all records</button>
